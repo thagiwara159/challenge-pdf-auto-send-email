@@ -4,14 +4,21 @@ function setupSheetHeaders(ss) {
   // ======== データ入力シート確認 ========
   const dataSheet = ss.getSheetByName("データ入力シート");
   if (!dataSheet) {
-    Logger.log("データ入力シートが存在しないため処理を終了します。");
+    Logger.log("データ入力シートが存在しないため処理を終了します。データ入力シートを作成して下さい。");
     return;
   }
 
   // ======== 送信履歴シート確認 ========
   const historySheet = ss.getSheetByName("送信履歴シート");
   if (!historySheet) {
-    Logger.log("送信履歴シートが存在しないため処理を終了します。");
+    Logger.log("送信履歴シートが存在しないため処理を終了します。送信履歴シートを作成して下さい。");
+    return;
+  }
+
+  // ======== 設定シート確認 ========
+  const settingSheet = ss.getSheetByName("設定シート");
+  if (!settingSheet){
+    Logger.log("設定シートが存在しないため処理を終了します。設定シートを作成して下さい。");
     return;
   }
 
